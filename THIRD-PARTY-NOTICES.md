@@ -24,10 +24,10 @@ DSH host packages are peer/dev dependencies supplied by DSH:
 
 | Component | Version | License |
 | --- | ---: | --- |
-| `@deepseek-ai/dsh-storage-domain` | 0.1.5-rc.2 | MIT |
-| `@deepseek-ai/dsh-tools` | 0.1.5-rc.2 | MIT |
+| `@deepseek-ai/dsh-storage-domain` | 0.3.0-rc.4 | MIT |
+| `@deepseek-ai/dsh-tools` | 0.3.0-rc.4 | MIT |
 
-React and React DOM are host-provided MIT-licensed peers. `esbuild` is a MIT-licensed development dependency.
+React and React DOM 19.3.1 are host-provided MIT-licensed peers. `esbuild` is a MIT-licensed development dependency.
 
 ## Source components
 
