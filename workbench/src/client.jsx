@@ -61,7 +61,7 @@ import modelHTML from '../lib/model-embed.html';
 const uid=()=>crypto.randomUUID();
 const MAX_ATTACHMENT_BATCH_BYTES=20_000_000,MAX_LOCAL_DOCUMENT_BYTES=45_000_000;
 function download(name,data,type='application/json'){const u=URL.createObjectURL(new Blob([data],{type}));const a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
-export const inject=['slots','connection','layout','sessions','fileUpload'];
+export const inject=['slots','connection','layout','sessions','fileUpload','uiWorkspace'];
 export function apply(ctx){
  ctx.slots.inject('main',()=>ctx.slots.register({name:'main',key:'meb-workbench'},()=> <App ctx={ctx}/>));
  ctx.slots.inject('sidebar.panellist',()=>ctx.slots.register({name:'sidebar.panellist',id:'meb-workbench',label:'MEB 工作台',order:10},()=> <UIIcon name="table" size={20}/>));

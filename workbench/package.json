@@ -1,6 +1,6 @@
 {
   "name": "meb-workbench",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "MEB construction-cost workbench plugin for DeepSeek Harness",
   "license": "MIT",
   "repository": {
@@ -19,6 +19,7 @@
     "cost-estimation"
   ],
   "engines": {
+    "dsh": "^0.3.0-rc.4",
     "node": ">=22"
   },
   "files": [
@@ -52,6 +53,7 @@
       "inject": [
         "@deepseek-ai/dsh-client-ui-layout",
         "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-workspace",
         "@deepseek-ai/dsh-client-connection",
         "@deepseek-ai/dsh-client-file-upload",
         "@deepseek-ai/dsh-api-session-controller"
@@ -62,7 +64,7 @@
     "setup:cad": "uv venv .venv && uv pip install --python .venv/bin/python -r cad-requirements.txt",
     "build": "node build.mjs",
     "prepare": "npm run build",
-    "test": "node --test src/webdav-config.test.mjs src/workspace-updates.test.mjs src/sheet-range.test.mjs src/business-worksheets.test.mjs src/dashboard-summary.test.mjs src/calculation-worksheets.test.mjs src/sheet-format.test.mjs src/model.test.mjs src/ledger-layout.test.mjs src/ledger-filter.test.mjs src/webdav-sync.test.mjs src/ledger-state.test.mjs src/excel-workbook.test.mjs src/excel-import.test.mjs src/excel-import-xls.test.mjs src/dwg-import.test.mjs",
+    "test": "node --test src/dsh-session-reference.test.mjs src/webdav-config.test.mjs src/workspace-updates.test.mjs src/sheet-range.test.mjs src/business-worksheets.test.mjs src/dashboard-summary.test.mjs src/calculation-worksheets.test.mjs src/sheet-format.test.mjs src/model.test.mjs src/ledger-layout.test.mjs src/ledger-filter.test.mjs src/webdav-sync.test.mjs src/ledger-state.test.mjs src/excel-workbook.test.mjs src/excel-import.test.mjs src/excel-import-xls.test.mjs src/dwg-import.test.mjs",
     "test:render": "node test-fixtures/check-render.mjs",
     "test:package": "node test-fixtures/check-package.mjs",
     "verify": "npm test && npm run test:render && npm run build && npm run test:package",
@@ -88,22 +90,23 @@
     "zod": "^4.0.0"
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-storage-domain": "0.1.5-rc.2",
-    "@deepseek-ai/dsh-tools": "0.1.5-rc.2",
+    "@deepseek-ai/dsh-storage-domain": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-tools": "0.3.0-rc.4",
     "esbuild": "0.25.12",
-    "react": "18.3.1",
-    "react-dom": "18.3.1"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh-api-session-controller": "^0.1.5-rc.2 || ^0.2.0-rc.2",
-    "@deepseek-ai/dsh-client-connection": "^0.1.5-rc.2 || ^0.2.0-rc.2",
-    "@deepseek-ai/dsh-client-file-upload": "^0.1.5-rc.2 || ^0.2.0-rc.2",
-    "@deepseek-ai/dsh-client-ui-layout": "^0.1.5-rc.2 || ^0.2.0-rc.2",
-    "@deepseek-ai/dsh-client-ui-sidebar": "^0.1.5-rc.2 || ^0.2.0-rc.2",
-    "@deepseek-ai/dsh-storage-domain": "^0.1.5-rc.2 || ^0.2.0-rc.2",
-    "@deepseek-ai/dsh-tools": "^0.1.5-rc.2 || ^0.2.0-rc.2",
-    "react": ">=18.3.1 <19",
-    "react-dom": ">=18.3.1 <19"
+    "@deepseek-ai/dsh-api-session-controller": "^0.3.0-rc.4",
+    "@deepseek-ai/dsh-client-connection": "^0.3.0-rc.4",
+    "@deepseek-ai/dsh-client-file-upload": "^0.3.0-rc.4",
+    "@deepseek-ai/dsh-client-ui-layout": "^0.3.0-rc.4",
+    "@deepseek-ai/dsh-client-ui-sidebar": "^0.3.0-rc.4",
+    "@deepseek-ai/dsh-client-ui-workspace": "^0.3.0-rc.4",
+    "@deepseek-ai/dsh-storage-domain": "^0.3.0-rc.4",
+    "@deepseek-ai/dsh-tools": "^0.3.0-rc.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "overrides": {
     "exceljs": {
@@ -124,6 +127,9 @@
       "optional": true
     },
     "@deepseek-ai/dsh-client-ui-sidebar": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-client-ui-workspace": {
       "optional": true
     },
     "@deepseek-ai/dsh-storage-domain": {

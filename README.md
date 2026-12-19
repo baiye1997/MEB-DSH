@@ -35,7 +35,7 @@ MEB 是运行在 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harn
 
 ## 安装
 
-需要先安装 DSH Desktop。默认没有插件市场也可以安装 MEB；使用发布包无需注册 npm 账号或自行构建。
+需要先安装 DSH Desktop。**本仓库当前源码版本 0.1.5 适配 DSH Desktop 0.3.0-rc.4（React 19.3.1）**。npm 上的 0.1.4 仅面向旧版 DSH；在 0.1.5 发布前，请按下方「本地源码」构建并安装，或安装由本兼容提交构建的本地安装包。
 
 1. 打开 DSH Desktop 的「添加插件」。
 2. 输入下面的 npm 包名，确认来源与版本。
@@ -48,7 +48,7 @@ meb-workbench@0.1.4
 
 ![安装步骤：打开添加插件、输入 meb-workbench、安装并打开工作台](docs/images/dsh-install.svg)
 
-当前推荐固定安装 `meb-workbench@0.1.4`。刚发布的版本在部分 DSH / pnpm 环境中有等待期，仅填写包名可能安装到旧版。镜像源暂未同步时，可在「安装源」中选择 npm 官方源；已发布版本见 [npm 版本列表](https://www.npmjs.com/package/meb-workbench?activeTab=versions)。
+DSH 0.2 及更早版本仍可使用 npm 上已发布的 `meb-workbench@0.1.4`。刚发布的版本在部分 DSH / pnpm 环境中有等待期，仅填写包名可能安装到旧版。镜像源暂未同步时，可在「安装源」中选择 npm 官方源；已发布版本见 [npm 版本列表](https://www.npmjs.com/package/meb-workbench?activeTab=versions)。
 
 <details>
 <summary>其他安装来源：GitHub、下载包、本地源码</summary>

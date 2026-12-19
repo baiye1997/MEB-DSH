@@ -8,7 +8,8 @@ const emptyFeed={getSnapshot:()=>({}),subscribe:()=>()=>{}};
 // Stable snapshots are required by useSyncExternalStore.
 const emptySession={running:false},emptyEvents={entries:[]},session={...emptyFeed,getSnapshot:()=>emptySession,rename:async()=>({ok:true}),beginSubmission:()=>({requestId:'synthetic',abandon(){}}),prompt:async()=>({ok:true})};
 let uploads=0;
-const ctx={sessions:{create:async()=>'audit-session',binding:()=>({session,eventSource:{...emptyFeed,getSnapshot:()=>emptyEvents}}),open(){}},fileUpload:{available:true,upload:async()=>{uploads++;return {ok:true,value:{receiptId:'synthetic-receipt'}};}},layout:{selectPanel(){}}};
+const binding={session,eventSource:{...emptyFeed,getSnapshot:()=>emptyEvents}};
+const ctx={sessions:{create:async()=>'audit-session',retain:()=>({binding,ready:Promise.resolve(binding),release(){}})},fileUpload:{upload:async()=>{uploads++;return {ok:true,value:{receiptId:'synthetic-receipt'}};}},layout:{selectPanel(){}},uiWorkspace:{openSession(){}}};
 window.fetch=async()=>({ok:true,json:async()=>({ok:true,value:{}})});
 function AuditRegressions(){
  const [projectId,setProjectId]=useState('audit-a'),[request,setRequest]=useState(null),[sequence,setSequence]=useState(0),[format,setFormat]=useState({extraColumns:[{id:'extra:amount',name:'复核数量',type:'number'}],extraValues:{r1:{'extra:amount':'20'},r2:{'extra:amount':'0'}},rules:[{id:'synthetic-rule',columnId:'extra:amount',operator:'gt',value:'10',fill:'#faf1d9',includeRows:['r1']}]});

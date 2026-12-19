@@ -1,5 +1,6 @@
 import {build} from 'esbuild';
 import {writeFile,readFile,copyFile} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
 await build({entryPoints:['src/index.js'],outfile:'lib/index.js',bundle:true,platform:'node',format:'esm',packages:'external'});
 await copyFile('src/dwg-extract.py','lib/dwg-extract.py');
 await copyFile('src/dwg-evidence.py','lib/dwg-evidence.py');
@@ -13,7 +14,7 @@ viewer="import {validViewState} from './view-state.js';\n"+viewer;
 viewer=viewer.replace('controls.enablePan = false;', 'controls.enablePan = true; controls.screenSpacePanning = true;');
 viewer=viewer.replace('preset();lighting();resize();', (await readFile('src/model-theme.js','utf8'))+'\n  preset();lighting();resize();');
 if(!viewer.includes("type:'meb-model-ready'")||!viewer.includes('building.floorHeights')||!viewer.includes('window.__MEB_MODEL__'))throw Error('模型嵌入初始化未接入，请检查 viewer 插入点');
-const embedBundle=await build({stdin:{contents:viewer,resolveDir:new URL(base+'/',import.meta.url).pathname,loader:'js'},bundle:true,write:false,format:'iife',minify:true});
+const embedBundle=await build({stdin:{contents:viewer,resolveDir:fileURLToPath(new URL(base+'/',import.meta.url)),loader:'js'},bundle:true,write:false,format:'iife',minify:true});
 let template=await readFile(base+'/template.html','utf8');
 template=template.replace(/<title>.*?<\/title>/,'<title>项目模型预览</title>');
 template=template.replace('/* BUNDLE */',()=>embedBundle.outputFiles[0].text).replace('</style>',(await readFile('src/model-embed.css','utf8'))+'</style>').replace('id="grid" type="checkbox" checked','id="grid" type="checkbox"');
